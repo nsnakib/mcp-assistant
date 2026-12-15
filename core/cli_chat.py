@@ -55,6 +55,13 @@ class CliChat(Chat):
         words = query.split()
         command = words[0].replace("/", "")
 
+        # "/format" with no document id crashed with IndexError on
+        # words[1]. Give a clear usage message instead.
+        if len(words) < 2:
+            raise ValueError(
+                f"Please add a document id, for example: /{command} plan.md"
+            )
+
         messages = await self.doc_client.get_prompt(
             command, {"doc_id": words[1]}
         )

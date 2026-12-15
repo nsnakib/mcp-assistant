@@ -41,6 +41,11 @@ def edit_document(
     if doc_id not in docs:
         raise ValueError(f"Doc with id {doc_id} not found")
 
+    # Reject an empty old_str. str.replace("", new_str) inserts new_str
+    # between every character, which silently corrupts the whole document.
+    if not old_str:
+        raise ValueError("old_str must not be empty. Give the exact text to replace.")
+
     if old_str not in docs[doc_id]:
         raise ValueError(
             f"Text not found in doc {doc_id}, so nothing was changed. old_str must match exactly, including whitespace."
