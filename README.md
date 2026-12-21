@@ -723,3 +723,5 @@ Oldest first. Run `git log --oneline` to see it yourself.
 6. **Fixes for T1 and T3** (15 Dec, `c0f68f1`): empty edits are rejected, and `/format` checks its input.
 7. **More tests for T1 to T3** (15 Dec, `aa0f04a`): tool errors, resources and prompts.
 8. **T4: GerritMCP** (18 Dec, `d40654a`): the Gerrit review assistant, with 10 tools, 4 resources and 5 prompts, plus its tests.
+9. **README** (21 Dec, `cd697f5`): the README rewritten for this project, with run steps for T1 to T4.
+10. **README diagrams and history** (21 Dec): the three diagrams the README shows, and this list.
